@@ -296,6 +296,26 @@ LG 오브제컬렉션 광파오븐 `MLJ32EWSO`(527×480×394mm, 참고 이미지
 남쪽 조경 배경은 `scripts/improve_quality_v2.py`의 `landscape_image()`가 생성하며 Q28에서 먼 블록·나무 경계를 더했다.
 확인 렌더는 갱신된 `renders/review/render_13_master_balcony_plan.png`, `render_14_master_balcony_pov.png`, `render_15_refuge_pov.png`다.
 
+# Q30 안방 방문 손잡이
+
+현재 안방 방문 손잡이는 `scripts/fix_master_bedroom_door_handle.py` 결과다(양면 로즈+레버, 검정).
+확인 렌더는 `renders/review/render_61_master_door_handle_bedroom.png`(방 안쪽), `render_62_master_door_handle_corridor.png`(복도 쪽)이다.
+
+# Q31 건식 세면대 볼 림
+
+현재 건식 세면대 상판/볼은 `scripts/fix_dry_vanity_basin_rim.py` 결과다(원래 구멍 크기에 볼 플레어를 상판면과 맞추고, 중심을 Q12 변환된 캐비닛 중심에 맞춤).
+확인 렌더는 `renders/review/render_63_dry_vanity_basin_rim.png`와 갱신된 25번이다.
+
+# Q32 거실 욕실 모서리·휴지걸이
+
+현재 거실 욕실 SE 모서리와 휴지걸이는 `scripts/fix_common_bath_corner_paper.py` 결과다(타일 코너 기둥+안방식 덮개형 휴지걸이).
+확인 렌더는 `renders/review/render_64_common_bath_corner_paper.png`와 갱신된 26번이다.
+
+# Q33 거실 욕실 휴지걸이 (안방과 동일)
+
+거실 욕실 휴지걸이는 안방(Q24)과 같은 백플레이트+덮개+롤 구조다(`scripts/fix_common_bath_corner_paper.py`의 Q33 부분).
+확인 렌더는 갱신된 `renders/review/render_64_common_bath_corner_paper.png`와 26번이다.
+
 # Q29 잔류 기본 오브젝트 제거
 
 `scripts/fix_stray_default_objects.py`가 웹 GLB에 새어 대피실 벽을 관통하던 기본 큐브와 엘리베이터 홀 커터를 제거했다(커터 불리언은 바닥에 적용해 형상 보존). Blender 렌더에는 원래 보이지 않던 오브젝트라 확인 렌더는 갱신하지 않았다.

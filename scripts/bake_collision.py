@@ -109,6 +109,10 @@ def bake():
     data['common_bath_door_version'] = 27 if bpy.context.scene.get('Q27_common_bath_door') else 0
     data['master_balcony_floor_version'] = 28 if bpy.context.scene.get('Q28_master_balcony_floor') else 0
     data['stray_object_version'] = 29 if bpy.context.scene.get('Q29_stray_objects') else 0
+    data['master_door_handle_version'] = 30 if bpy.context.scene.get('Q30_master_door_handle') else 0
+    data['dry_vanity_basin_rim_version'] = 31 if bpy.context.scene.get('Q31_dry_vanity_basin_rim') else 0
+    data['common_bath_corner_paper_version'] = 32 if bpy.context.scene.get('Q32_common_bath_corner_paper') else 0
+    data['common_bath_paper_holder_version'] = 33 if bpy.context.scene.get('Q33_common_bath_paper_holder') else 0
 
     here = os.path.dirname(os.path.abspath(__file__)) if '__file__' in locals() else os.getcwd()
     root = os.path.dirname(here) if os.path.basename(here) == "scripts" else here

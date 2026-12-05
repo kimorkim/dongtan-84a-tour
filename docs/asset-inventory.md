@@ -593,3 +593,37 @@ Q22c에서는 `scripts/clear_master_bedside.py`로 러그·협탁/조명을 제�
 | --- | --- |
 | `scripts/fix_stray_default_objects.py` | 기본 큐브 삭제, 엘리베이터 홀 커터 불리언 적용 후 제거 (웹 GLB 누출 제거) |
 | `models/backups/apt_84a_photoreal_tour_before_stray_object_fix.blend` | Q29 직전 복원용; 현행 원본 아님 |
+
+## 정리 후 추가 — Q30 안방 방문 손잡이 교정
+
+| 경로 | 목적·상태 |
+| --- | --- |
+| `scripts/fix_master_bedroom_door_handle.py` | 안방 방문 양면 로즈+레버 손잡이 재생성 (`Q30_MasterDoorHandle_*`) |
+| `models/backups/apt_84a_photoreal_tour_before_master_door_handle_fix.blend` | Q30 직전 복원용; 현행 원본 아님 |
+| `renders/review/render_61_master_door_handle_bedroom.png` | 방 안쪽에서 본 안방 방문 레버 손잡이 확인 |
+| `renders/review/render_62_master_door_handle_corridor.png` | 복도 쪽에서 본 안방 방문 레버 손잡이 확인 |
+
+## 정리 후 추가 — Q31 건식 세면대 볼 림 교정
+
+| 경로 | 목적·상태 |
+| --- | --- |
+| `scripts/fix_dry_vanity_basin_rim.py` | 원래 상판 구멍 복원 + 볼 플레어를 상판면과 맞춤 (플랜지/축소 구멍 시도는 폐기) |
+| `models/backups/apt_84a_photoreal_tour_before_basin_rim_fix.blend` | Q31 직전 복원용; 현행 원본 아님 |
+| `renders/review/render_63_dry_vanity_basin_rim.png` | 사용자 캡처 각도에서 본 세면대 볼 림 확인 |
+| `renders/review/render_25_dry_vanity_detail.png` | Q31 반영 갱신본 |
+
+## 정리 후 추가 — Q32 거실 욕실 모서리·휴지걸이 교정
+
+| 경로 | 목적·상태 |
+| --- | --- |
+| `scripts/fix_common_bath_corner_paper.py` | SE 모서리 필러/기둥 타일로 직각 마감, 안방식 덮개형 휴지걸이로 교체 |
+| `models/backups/apt_84a_photoreal_tour_before_common_bath_corner_paper_fix.blend` | Q32 직전 복원용; 현행 원본 아님 |
+| `renders/review/render_64_common_bath_corner_paper.png` | 변기 옆 모서리·휴지걸이 확인 |
+| `renders/review/render_26_common_toilet_detail.png` | Q32 반영 갱신본 |
+
+## 정리 후 추가 — Q33 거실 욕실 휴지걸이 (안방과 동일)
+
+| 경로 | 목적·상태 |
+| --- | --- |
+| `scripts/fix_common_bath_corner_paper.py` | Q33 부분: 안방(Q24)과 같은 백플레이트+덮개+롤 구조로 재생성, 노즐 플랩 제거 |
+| `renders/review/render_64_common_bath_corner_paper.png`, `render_26_common_toilet_detail.png` | Q33 반영 갱신본 |
