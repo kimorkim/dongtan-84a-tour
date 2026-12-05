@@ -104,6 +104,11 @@ def bake():
     data['master_bed_version'] = 22 if bpy.context.scene.get('Q22_restandard_bed') else 0
     data['dressroom_powder_version'] = 23 if bpy.context.scene.get('Q23_dressroom_powder') else 0
     data['master_bath_version'] = 24 if bpy.context.scene.get('Q24_master_bath') else 0
+    data['common_bath_entry_version'] = 25 if bpy.context.scene.get('Q25_common_bath_entry') else 0
+    data['common_bath_fixtures_version'] = 26 if bpy.context.scene.get('Q26_common_bath_fixtures') else 0
+    data['common_bath_door_version'] = 27 if bpy.context.scene.get('Q27_common_bath_door') else 0
+    data['master_balcony_floor_version'] = 28 if bpy.context.scene.get('Q28_master_balcony_floor') else 0
+    data['stray_object_version'] = 29 if bpy.context.scene.get('Q29_stray_objects') else 0
 
     here = os.path.dirname(os.path.abspath(__file__)) if '__file__' in locals() else os.getcwd()
     root = os.path.dirname(here) if os.path.basename(here) == "scripts" else here

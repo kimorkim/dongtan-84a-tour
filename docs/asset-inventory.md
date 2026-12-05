@@ -545,3 +545,51 @@ Q22c에서는 `scripts/clear_master_bedside.py`로 러그·협탁/조명을 제�
 | `web/public/gallery/master-bed.webp`, `topdown.webp`, 각 `thumbs/` | 갱신 렌더의 웹 파생본 |
 | `assets/analysis/inspect_master_bed.py`, `q22_validation_runner.py` | 기존 배치 읽기/저장모델18개 회귀검사 도구 |
 | `docs/superpowers/specs/2026-10-24-restandard-master-bed-design.md`, `docs/superpowers/plans/2026-10-24-restandard-master-bed.md` | Q22 설계·실행 기록. 다른 방의 현행 교정을 대체하지 않음 |
+
+## 정리 후 추가 — Q25 거실 욕실 입구 상부·샤워문 손잡이 교정
+
+| 경로 | 목적·상태 |
+| --- | --- |
+| `scripts/fix_common_bath_entry_shower.py` | 현행 모델에 적용하는 Q25 교정 스크립트(헤더 채움·문틀 재조립·손잡이 재부착, 레이 검사 포함) |
+| `scripts/render_common_bath_entry.py` | 57번 입구 각도 확인 렌더 생성. 모델은 저장하지 않음 |
+| `models/backups/apt_84a_photoreal_tour_before_common_bath_entry_handle_fix.blend` | Q25 직전 복원용; 현행 원본 아님 |
+| `renders/review/render_57_common_bath_entry.png` | 스크린샷 각도에서 본 거실 욕실 입구 상부·샤워부스 확인 |
+| `renders/review/render_24_common_bath_plan.png`, `render_25_dry_vanity_detail.png`, `render_26_common_toilet_detail.png`, `render_27_shower_detail.png` | Q25 반영 갱신본 |
+| `web/public/gallery/bath.webp`, `dry-vanity.webp`, 각 `thumbs/` | 25/26번 갱신 렌더의 웹 파생본 |
+
+## 정리 후 추가 — Q26 거실 욕실 부속 분리 교정
+
+| 경로 | 목적·상태 |
+| --- | --- |
+| `scripts/fix_common_bath_entry_shower.py` | Q25+Q26 최종본. 터널 리빌/기둥면 라이너, 욕실문 손잡이, 비데 홀더/호스, 휴지걸이, 건식 수건/바, 핸드샤워 호스, 선반 레일 재부착 |
+| `scripts/render_common_bath_entry.py` | 57번 입구·58번 변기/비데/휴지·59번 손잡이 확인 렌더 생성. 모델은 저장하지 않음 |
+| `assets/analysis/probe_wall_holes.py` | Q26 벽면 구멍/리빌 레이 점검 도구 |
+| `renders/review/render_58_common_bath_toilet.png` | 변기·비데 스프레이 홀더·휴지걸이 확인 |
+| `renders/review/render_59_common_bath_handles.png` | 욕실문 레버·샤워 수건바·선반 레일 확인 |
+| `renders/review/render_24_common_bath_plan.png`, `render_25_dry_vanity_detail.png`, `render_26_common_toilet_detail.png`, `render_27_shower_detail.png`, `render_57_common_bath_entry.png` | Q26 반영 갱신본 |
+
+## 정리 후 추가 — Q27 거실 욕실 출입문 자세 교정
+
+| 경로 | 목적·상태 |
+| --- | --- |
+| `scripts/fix_common_bath_entry_shower.py` | Q25+Q26+Q27 최종본. 출입문을 힌지 기준 대각선 개방으로 재생성하고 양면 손잡이·경첩 포함 |
+| `renders/review/render_60_common_bath_door.png` | 출입문 대각선 개방·양면 손잡이 확인 (사용자 캡처 각도) |
+| `renders/review/render_24_common_bath_plan.png`, `render_57_common_bath_entry.png`, `render_58_common_bath_toilet.png`, `render_59_common_bath_handles.png` | Q27 반영 갱신본 |
+
+## 정리 후 추가 — Q28 안방 발코니·대피실 바닥 교정
+
+| 경로 | 목적·상태 |
+| --- | --- |
+| `scripts/fix_master_balcony_floors.py` | 체커보드 바닥을 방 경계에 맞춘 무지 300mm 타일로 교체, 덮개/걸레받이 정리, 조경 배경 재생성 |
+| `scripts/improve_quality_v2.py` | `landscape_image()`에 먼 아파트 블록·나무 경계·들판 패치워크 추가, 2048×1024 |
+| `assets/textures_export/q2_landscape.jpg` | Q28 재생성 조경 배경 (패킹본의 익스포트 사본) |
+| `models/backups/apt_84a_photoreal_tour_before_balcony_floor_fix.blend` | Q28 직전 복원용; 현행 원본 아님 |
+| `renders/review/render_13_master_balcony_plan.png`, `render_14_master_balcony_pov.png`, `render_15_refuge_pov.png` | Q28 반영 갱신본 |
+| `assets/analysis/probe_wall_holes.py` | Q26 벽면 구멍/리빌 레이 점검 도구 |
+
+## 정리 후 추가 — Q29 잔류 기본 오브젝트 제거
+
+| 경로 | 목적·상태 |
+| --- | --- |
+| `scripts/fix_stray_default_objects.py` | 기본 큐브 삭제, 엘리베이터 홀 커터 불리언 적용 후 제거 (웹 GLB 누출 제거) |
+| `models/backups/apt_84a_photoreal_tour_before_stray_object_fix.blend` | Q29 직전 복원용; 현행 원본 아님 |

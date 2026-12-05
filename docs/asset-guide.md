@@ -270,3 +270,32 @@ LG 오브제컬렉션 광파오븐 `MLJ32EWSO`(527×480×394mm, 참고 이미지
 현재 다용도실 워시타워와 타일 바닥은 `scripts/add_lg_washtower.py` 결과다.
 제품 정면 사진·모델하우스 캡처·규격과 가정은 `references/furniture/lg-washtower/`에 있다.
 확인 렌더는 `renders/review/render_46_utility_washtower.png`, `render_47_utility_washtower_side.png`다(검토용 임시 보조광, 원본 미저장).
+
+# Q25 거실 욕실 입구 상부·샤워문 손잡이
+
+현재 거실 욕실 출입구 상부와 샤워문 손잡이는 `scripts/fix_common_bath_entry_shower.py` 결과다.
+개구부 상부 채움재 `Q25_BathDoor_Header`로 슬롯을 메우고 문틀을 벽 두께 기준으로 재조립했으며,
+떠 있던 샤워문 손잡이를 유리면에 재부착했다(유리문 주차 위치는 유지).
+확인 렌더는 `renders/review/render_57_common_bath_entry.png`(입구 각도)와 갱신된 24~27번이다.
+근거·원인·검증은 [품질 보고서](quality-v2-report.md)의 Q25 항목을 본다.
+
+# Q26 거실 욕실 부속 재부착 (2026-12-05)
+
+같은 스크립트(`scripts/fix_common_bath_entry_shower.py`)가 문 터널 실제 벽면까지 라이너로 덮고
+욕실문 손잡이·비데 스프레이 홀더/호스·휴지걸이·건식 수건/바·핸드샤워 호스·선반 레일을 재부착했다.
+확인 렌더는 57번 입구, 58번 변기/비데/휴지, 59번 손잡이(`scripts/render_common_bath_entry.py`)와 갱신된 24~27번이다.
+
+# Q27 거실 욕실 출입문 자세
+
+같은 스크립트가 출입문을 힌지 기준으로 안쪽 대각선(약 70° 개방)으로 세우고 양면 레버 손잡이·경첩을 달았다.
+확인 렌더는 60번 문 근접(`scripts/render_common_bath_entry.py`)과 갱신된 24번 평면·57번 입구다.
+
+# Q28 안방 발코니·대피실 바닥
+
+현재 발코니/대피실 바닥은 `scripts/fix_master_balcony_floors.py` 결과다(무지 300mm 타일, 실제 방 경계).
+남쪽 조경 배경은 `scripts/improve_quality_v2.py`의 `landscape_image()`가 생성하며 Q28에서 먼 블록·나무 경계를 더했다.
+확인 렌더는 갱신된 `renders/review/render_13_master_balcony_plan.png`, `render_14_master_balcony_pov.png`, `render_15_refuge_pov.png`다.
+
+# Q29 잔류 기본 오브젝트 제거
+
+`scripts/fix_stray_default_objects.py`가 웹 GLB에 새어 대피실 벽을 관통하던 기본 큐브와 엘리베이터 홀 커터를 제거했다(커터 불리언은 바닥에 적용해 형상 보존). Blender 렌더에는 원래 보이지 않던 오브젝트라 확인 렌더는 갱신하지 않았다.

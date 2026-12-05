@@ -262,7 +262,7 @@ def landscape_image():
     name = "Q2_Landscape"
     if name in bpy.data.images:
         return bpy.data.images[name]
-    W, H = 1024, 512
+    W, H = 2048, 1024
     y = np.linspace(0, 1, H)[:, None]
     x = np.linspace(0, 1, W)[None, :]
     # sky top -> horizon, then tree band, then green field bottom
@@ -281,6 +281,55 @@ def landscape_image():
             k = (t - 0.46) / 0.54
             col = (0.78 - 0.18 * k, 0.86 - 0.10 * k, 0.95 - 0.02 * k)  # sky
         img[r, :, 0] = col[0]; img[r, :, 1] = col[1]; img[r, :, 2] = col[2]; img[r, :, 3] = 1.0
+    # Q28: distant apartment blocks + irregular tree line + field
+    # patches, so close views through balcony/refuge windows do not
+    # read as flat green bands. Deterministic (seed 42).
+    import random
+    rnd2 = random.Random(42)
+    horizon = int(0.36 * H)
+    # field patchwork: vertical bands of slightly varied greens
+    fx = 0
+    while fx < W:
+        fw = rnd2.randint(90, 260)
+        shade = rnd2.uniform(0.90, 1.10)
+        img[:int(0.38 * H), fx:min(W, fx+fw), 0] *= shade
+        img[:int(0.38 * H), fx:min(W, fx+fw), 1] *= rnd2.uniform(0.94, 1.06)
+        fx += fw
+    # hazy distant apartment blocks sitting on the horizon
+    for bx_f, bw_f, bh_f, tone in (
+            (0.03, 0.10, 0.16, 0.45), (0.16, 0.07, 0.11, 0.35),
+            (0.27, 0.13, 0.20, 0.55), (0.44, 0.08, 0.13, 0.40),
+            (0.56, 0.12, 0.18, 0.50), (0.71, 0.07, 0.10, 0.33),
+            (0.82, 0.11, 0.15, 0.48), (0.95, 0.06, 0.09, 0.38)):
+        x0, x1 = int(bx_f * W), int((bx_f + bw_f) * W)
+        y0, y1 = horizon, int(horizon + bh_f * H)
+        sky_h = (0.72, 0.80, 0.90)
+        bld = (0.52, 0.58, 0.65)
+        col = tuple(sky_h[i] * (1 - tone) + bld[i] * tone for i in range(3))
+        img[y0:y1, x0:x1, 0], img[y0:y1, x0:x1, 1], img[y0:y1, x0:x1, 2] = col
+        # window grid dots
+        for wy in range(y0+14, y1-10, 26):
+            for wx in range(x0+10, x1-8, 20):
+                if rnd2.random() < 0.78:
+                    a = rnd2.uniform(0.10, 0.30)
+                    img[wy:wy+9, wx:wx+11, 0] = img[wy:wy+9, wx:wx+11, 0] * (1-a) + 0.30 * a
+                    img[wy:wy+9, wx:wx+11, 1] = img[wy:wy+9, wx:wx+11, 1] * (1-a) + 0.36 * a
+                    img[wy:wy+9, wx:wx+11, 2] = img[wy:wy+9, wx:wx+11, 2] * (1-a) + 0.44 * a
+    # irregular tree-line blobs along the horizon (over block bases)
+    for _ in range(140):
+        cx, cy = rnd2.uniform(0, W), rnd2.uniform(H * 0.34, H * 0.50)
+        rx, ry = rnd2.uniform(20, 70), rnd2.uniform(9, 26)
+        shade = rnd2.uniform(0.75, 1.15)
+        x0, x1 = max(0, int(cx - rx)), min(W, int(cx + rx))
+        y0, y1 = max(0, int(cy - ry)), min(H, int(cy + ry))
+        for rr in range(y0, y1):
+            for cc in range(x0, x1):
+                d = ((cc - cx) / rx) ** 2 + ((rr - cy) / ry) ** 2
+                if d < 1:
+                    a = 0.38 * (1 - d)
+                    img[rr, cc, 0] = img[rr, cc, 0] * (1 - a) + 0.20 * shade * a
+                    img[rr, cc, 1] = img[rr, cc, 1] * (1 - a) + 0.30 * shade * a
+                    img[rr, cc, 2] = img[rr, cc, 2] * (1 - a) + 0.16 * shade * a
     # soft cloud blobs in sky rows
     import random
     rnd = random.Random(84)
